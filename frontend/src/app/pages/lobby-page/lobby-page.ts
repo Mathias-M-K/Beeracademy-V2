@@ -38,6 +38,16 @@ export class LobbyPage {
   protected readonly selectedPage = signal(0);
 
   addParticipant(name: string) {
+    //TODO remove at some point
+    if (name === 'ptest'){
+      this.lobbyService.requestParticipantCreation('Mathias');
+      this.lobbyService.requestParticipantCreation('Lasse');
+      this.lobbyService.requestParticipantCreation('Frederik');
+      this.lobbyService.requestParticipantCreation('Steffen');
+      this.lobbyService.requestParticipantCreation('Jakob');
+      return
+
+    }
     this.lobbyService.requestParticipantCreation(name);
   }
 

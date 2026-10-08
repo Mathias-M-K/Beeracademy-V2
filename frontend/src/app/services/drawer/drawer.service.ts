@@ -16,6 +16,7 @@ import { LobbyParticipantSettingsDrawer } from '../../drawer/lobby-participant-s
 import { LobbyParticipantDTO } from '../../../api-models/model/lobbyParticipantDTO';
 import { ParticipantSettingsResult } from '../../drawer/lobby-participant-settings-drawer/models/participant-settings-result';
 import { DrawPanelSubMenuDrawer } from '../../drawer/draw-panel-sub-menu-drawer/draw-panel-sub-menu-drawer';
+import {GameStatDrawerComponent} from '../../drawer/game-stat-drawer/game-stat-drawer.component';
 
 @Service()
 export class DrawerService {
@@ -90,6 +91,14 @@ export class DrawerService {
     const overlayConf: Partial<OverlayConf<number>> = {
       component: DrawPanelSubMenuDrawer,
       data: startOption,
+    };
+
+    return this.showDrawer(overlayConf);
+  }
+
+  public showGameStats(){
+    const overlayConf: Partial<OverlayConf<void>> = {
+      component: GameStatDrawerComponent
     };
 
     return this.showDrawer(overlayConf);
