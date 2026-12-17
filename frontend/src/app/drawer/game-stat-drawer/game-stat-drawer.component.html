@@ -1,1 +1,31 @@
-<p>game-stat-drawer works!</p>
+<div class="data">
+
+
+  <segmented-control [segments]="shownSegmentOptions()"
+                     [(currentSelectedOption)]="selectedSegmentOption"></segmented-control>
+  <apx-chart
+    [colors]="colors"
+    [title]="title"
+    [chart]="chart()"
+    [series]="selectedSeries()" [yaxis]="yAxis"
+    [stroke]="stroke"
+    [dataLabels]="dataLabels"
+    [labels]="[]" [markers]="markers"></apx-chart>
+</div>
+
+<div class="player-list">
+  <p class="subtitle">Spillere</p>
+  <div class="players">
+    @for (player of sortedPlayers(); track player.id) {
+      <div class="player">
+        <app-dot [color]="player.color"></app-dot>
+        <p class="player-name">{{ player.name }}</p>
+        <div class="bar">
+          <div class="backdrop"></div>
+          <div class="foreground"></div>
+        </div>
+        <p class="value">{{this.selectedStat().seriesUnit}}</p>
+      </div>
+    }
+  </div>
+</div>

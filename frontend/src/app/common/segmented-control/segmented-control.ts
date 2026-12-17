@@ -12,6 +12,8 @@ interface SegmentOption {
 })
 export class SegmentedControl {
   readonly segments = input<string[]>([]);
+  readonly currentSelectedOption = model<number>(0);
+
   protected displaySegments = computed(() => {
     return this.segments().map((segment, index) => {
       const segmentOption: SegmentOption = {
@@ -22,6 +24,4 @@ export class SegmentedControl {
       return segmentOption;
     });
   });
-
-  readonly currentSelectedOption = model<number>(0);
 }
