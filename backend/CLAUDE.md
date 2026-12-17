@@ -66,7 +66,7 @@ This is a **Quarkus-based Java backend** for a multiplayer online card game call
 
 - **Framework**: Quarkus (Supersonic Subatomic Java Framework)
 - **Build Tool**: Gradle
-- **Java Version**: 21
+- **Java Version**: 25
 - **WebSocket**: Quarkus WebSockets Next
 - **Authentication**: JWT (JSON Web Tokens) with MicroProfile JWT
 - **OpenAPI**: SmallRye OpenAPI
