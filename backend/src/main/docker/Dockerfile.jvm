@@ -78,14 +78,14 @@
 #   accessed directly. (example: "foo.example.com,bar.example.com")
 #
 ###
-FROM registry.access.redhat.com/ubi9/openjdk-21:1.24
+FROM registry.access.redhat.com/ubi9/openjdk-25:1.24
 
 ENV LANGUAGE='en_US:en'
 
 # --- PATCH START ---
 USER root
 # We are now patching GnuPG, Java, AND glib2
-RUN microdnf update -y gnupg2 java-21-openjdk-headless glib2 openssl-libs openssl && \
+RUN microdnf update -y gnupg2 java-25-openjdk-headless glib2 openssl-libs openssl && \
     microdnf clean all
 USER 185
 # --- PATCH END ---
